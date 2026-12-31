@@ -54,7 +54,130 @@ O diferencial do projeto é a **governança de comparabilidade**: bases diferent
 
 ---
 
+## 📁 Estrutura do repositório
+
+```text
+dashboard-acidentes-trabalho-powerbi/
+│
+├── background/      # Referências do layout e da identidade visual
+├── docs/            # Dicionário de dados e de indicadores
+│   ├── dicionario_dados.md
+│   └── dicionario-de-indicadores.md
+├── images/          # Capturas reais das páginas do dashboard
+├── powerbi/         # Referências do relatório e do modelo semântico
+└── README.md        # Apresentação do projeto
+```
+
+> Sem pasta `data/` pública: por governança, bases brutas e o arquivo interno do relatório não são publicados. O dicionário em `docs/` descreve fontes, tabelas e regras sem expor base bruta.
+
+---
+
+## 🎨 Design e prototipação
+
+- 🟦🟧 **Identidade de segurança**: azul-marinho com laranja de sinalização e faixa zebrada
+- 🧭 **Menu lateral por pergunta** (Operacional, Analítico, Brasil, Global, Corpo & Lesões, Pessoas, Empresa)
+- 🏷️ **Cards de análise numerados**, cada um com o recorte declarado antes do clique
+- ⚠️ **Governança visível**: base, cobertura e universo escritos na página, não escondidos em nota técnica
+- 🔗 **LinkedIn e assinatura do autor** integrados à navegação
+
+---
+
+## 🏗️ Arquitetura da solução
+
+### 1. Camada de dados — ETL
+
+- Fontes evidenciadas na extração do modelo: **CAT/MTE, AEAT, OIT/ILOSTAT e IBGE**
+- Fontes também citadas no próprio relatório: **SmartLab/MPT-OIT, AEAT/MPS, CAT/INSS, OIT/ILOSTAT, Eurostat (ESAW), BLS e HSE**, além de referências como Previdência Social, IBGE e RAIS
+- Período principal **2015–2024**; `DimCalendario` cobre **2015–2026**, com 2026 parcial
+- Cobertura por fonte, documentada na página de apoio do modelo:
+  - **CAT/INSS:** 2015–2026 (2026 parcial)
+  - **AEAT/MPS:** 2016–2024 · Região AEAT 2022–2024
+  - **ILOSTAT/OIT:** 2015–2024 · **Eurostat ESAW:** 2015–2024
+  - **Benchmark CNAE:** 2023–2024
+  - Regra do painel: **ano fora da cobertura aparece em branco, nunca como zero**
+- Processo de ETL (ferramenta, etapas e transformações): **não documentado** na extração — não afirmado aqui
+
+### 2. Camada analítica — modelagem + DAX
+
+- **Modelo estrela** com **29 tabelas**: 5 dimensões, 23 fatos e tabela `Medidas`
+- **172 colunas** no modelo e **171 medidas DAX** declaradas
+- **39 relacionamentos muitos-para-um** (fato → dimensão), filtro em direção única (dimensão filtra fato), sem bidirecional e sem hierarquias declaradas
+- Medidas agrupadas em CAT, AEAT, Global, Taxas/Índices, Variação/YoY, Rankings/Participação e Qualidade — fórmulas não exibidas na extração
+
+### 3. Camada visual — dashboard
+
+- Storytelling por **pergunta de gestão**: operação → tendência → território → mundo → corpo → pessoas → empresa
+- **Modo empresa** com cruzamento CNAE e plano de mitigação, ligando o dado público à decisão privada
+- Documentos SST preenchíveis para imprimir, fechando o ciclo **dado → documento → ação**
+- Páginas de apoio técnico documentam dimensões, fatos, medidas DAX, modelo estrela e relacionamentos dentro do próprio relatório
+
+---
+
+## 🗂️ Estrutura de dados
+
+### Tabelas dimensão
+
+| Tabela | Descrição |
+|---|---|
+| `DimCalendario` | Dimensão de tempo, 2015–2026 (2026 parcial) |
+| `DimSexo` | Sexo, com membro em branco documentado |
+| `DimUF` | Unidades da federação — 27 UFs, com UF não informada documentada |
+| `DimRegiao` | Regiões do Brasil — 5 regiões |
+| `DimPais` | Países da comparação global — 103 países, com países sem tradução documentados |
+
+### Tabelas fato
+
+23 tabelas fato de CAT, AEAT, Global e população. Fatos evidenciados na extração:
+
+| Fato | Tema |
+|---|---|
+| `FatoCAT_UF` | CAT por UF |
+| `FatoCAT_Tipo` | CAT por tipo |
+| `FatoCAT_Corpo` | CAT por parte do corpo |
+| `FatoCAT_Idade` | CAT por idade |
+| `FatoCAT_Mes` | CAT por mês |
+| `FatoCAT_CNAE` | CAT por CNAE |
+| `FatoAEAT_UF` | AEAT por UF |
+| `FatoGlobal_Pais` | Global por país |
+| `FatoGlobal_Serie` | Série global |
+| `FatoPopulacao_UF` | População por UF |
+| `FatoPopulacao_Pais` | População por país |
+
+Além dos fatos, o modelo tem a tabela `Medidas`. Colunas de cada tabela: **não documentadas** na extração (total do modelo: 172 colunas).
+
+---
+
+## ⭐ Modelagem dimensional
+
+Modelo estrela com 5 dimensões filtrando 23 fatos por 39 relacionamentos muitos-para-um, filtro em direção única (dimensão → fato), sem relacionamento bidirecional e sem hierarquias declaradas. A separação por base (CAT, AEAT, Global, população) é o ponto de governança: universos diferentes não são somados como se fossem o mesmo recorte, e as divergências CAT × AEAT são documentadas no relatório.
+
+<img src="images/modelo-estrela.png" width="100%" alt="Página de apoio do modelo estrela" />
+
+<img src="images/relacionamentos.png" width="100%" alt="Página de apoio de relacionamentos do modelo" />
+
+---
+
+## 📐 Métricas criadas (DAX)
+
+**171 medidas DAX** declaradas, agrupadas nas categorias abaixo. As fórmulas não foram exibidas na extração, por isso não são reproduzidas aqui.
+
+| Categoria | O que agrupa |
+|---|---|
+| CAT | Medidas sobre a base CAT |
+| AEAT | Medidas sobre a base AEAT |
+| Global | Medidas da comparação internacional |
+| Taxas/Índices | Taxas e índices padronizados |
+| Variação/YoY | Variações e comparativos ano a ano |
+| Rankings/Participação | Rankings e participações |
+| Qualidade | Medidas de qualidade e cobertura dos dados |
+
+<img src="images/medidas-dax.png" width="100%" alt="Página de apoio de medidas DAX" />
+
+---
+
 ## 🧭 Estrutura do dashboard
+
+As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo & Lesões, Pessoas, Empresa, Plano/Mitigação, Apoio, Metodologia & Fontes, planos NR e documentos SST, além de visões executiva, analítica, operacional e detalhada, ranking de estados, correlações e insights, mapa geoespacial, perfil de risco, setores econômicos e gravidade e impacto.
 
 | Área | O que o usuário encontra |
 |---|---|
@@ -71,103 +194,39 @@ O diferencial do projeto é a **governança de comparabilidade**: bases diferent
 | 🔬 **Metodologia** | Fontes, dicionário, auditoria e guia de navegação |
 | 🧩 **Apoio técnico** | Dimensões, fatos, medidas DAX, modelo estrela, relacionamentos, fontes e dicionário |
 
-Além das páginas principais, o relatório traz **visões executiva, analítica, operacional e detalhada**, ranking de estados, correlações e insights, mapa geoespacial, perfil de risco, setores econômicos e gravidade e impacto.
-
----
-
-## 📸 Páginas em destaque
-
 ### Central de Indicadores
 
-KPIs do Brasil e do mundo lado a lado, com a regra de comparabilidade declarada no rodapé da própria página.
+**Indicadores:** KPIs do Brasil e do mundo lado a lado.
+**Objetivo:** abrir o painel com a regra de comparabilidade declarada no rodapé da própria página.
 
 <img src="images/central.png" width="100%" alt="Central de Indicadores do dashboard de Acidentes de Trabalho" />
 
 ### Brasil por UF e região
 
+**Objetivo:** leitura territorial dos acidentes por UF e região.
+
 <img src="images/brasil-uf-regiao.png" width="100%" alt="Análise de acidentes de trabalho por UF e região" />
 
 ### Comparação global
 
+**Objetivo:** posicionar o Brasil entre os países com taxas comparáveis.
+
 <img src="images/comparacao-global.png" width="100%" alt="Comparação global de acidentes de trabalho" />
 
----
+### Apoio — Modelo estrela, Relacionamentos e Medidas DAX
 
-## 🎨 Design
-
-- 🟦🟧 **Identidade de segurança**: azul-marinho com laranja de sinalização e faixa zebrada
-- 🧭 **Menu lateral por pergunta** (Operacional, Analítico, Brasil, Global, Corpo & Lesões, Pessoas, Empresa)
-- 🏷️ **Cards de análise numerados**, cada um com o recorte declarado antes do clique
-- ⚠️ **Governança visível**: base, cobertura e universo escritos na página, não escondidos em nota técnica
-- 🔗 **LinkedIn e assinatura do autor** integrados à navegação
-
----
-
-## 🏗️ Arquitetura da solução
-
-### 1. Camada de dados — fontes oficiais
-
-Fontes citadas no próprio relatório: **SmartLab/MPT-OIT, AEAT/MPS, CAT/INSS, OIT/ILOSTAT, Eurostat (ESAW), BLS e HSE**, além de referências como Previdência Social, IBGE e RAIS.
-
-Cobertura por fonte, documentada na página de apoio do modelo:
-
-- **CAT/INSS:** 2015–2026 (2026 parcial)
-- **AEAT/MPS:** 2016–2024 · Região AEAT 2022–2024
-- **ILOSTAT/OIT:** 2015–2024 · **Eurostat ESAW:** 2015–2024
-- **Benchmark CNAE:** 2023–2024
-- Regra do painel: **ano fora da cobertura aparece em branco, nunca como zero**
-
-### 2. Camada analítica — modelo estrela + DAX
-
-O modelo é documentado dentro do próprio relatório, nas páginas de apoio:
-
-| Componente | Evidência no relatório |
-|---|---|
-| Tabelas | **29** (166 colunas) |
-| Dimensões | **5** — DimCalendario, DimSexo, DimUF, DimRegiao, DimPais |
-| Fatos | **20** tabelas fato + empresa e benchmark CNAE |
-| Medidas DAX | **171** medidas, sem colunas calculadas DAX |
-| Relacionamentos | **39** ligações muitos-para-um, filtro único (Single) |
-| Regra de filtro | Dimensão filtra fato; fato **não** filtra dimensão |
-
-<img src="images/modelo-estrela.png" width="100%" alt="Página de apoio do modelo estrela" />
-
-<img src="images/relacionamentos.png" width="100%" alt="Página de apoio de relacionamentos do modelo" />
-
-<img src="images/medidas-dax.png" width="100%" alt="Página de apoio de medidas DAX" />
-
-### 3. Camada visual — experiência
-
-- Storytelling por **pergunta de gestão**: operação → tendência → território → mundo → corpo → pessoas → empresa
-- **Modo empresa** com cruzamento CNAE e plano de mitigação, ligando o dado público à decisão privada
-- Documentos SST preenchíveis para imprimir, fechando o ciclo **dado → documento → ação**
-
----
-
-## 📁 Estrutura deste repositório
-
-```text
-dashboard-acidentes-trabalho-powerbi/
-│
-├── images/          # Capturas reais das páginas do dashboard
-├── docs/            # Dicionário de indicadores e notas de metodologia
-├── background/      # Referências do layout e da identidade visual
-├── powerbi/         # Referências do relatório e do modelo semântico
-└── README.md        # Apresentação do projeto
-```
-
-> Por governança, bases brutas e o arquivo interno do relatório não são publicados neste repositório. Aqui fica a **apresentação do projeto**: problema, arquitetura, design, páginas e aprendizados.
+**Objetivo:** documentar o modelo dentro do relatório (imagens nas seções de modelagem e métricas acima).
 
 ---
 
 ## 🔍 Principais análises possibilitadas
 
-✅ Priorizar **setores e ocupações** por frequência e gravidade, com Pareto  
-✅ Cruzar **parte do corpo, natureza da lesão, sexo e idade** sem perder a base declarada  
-✅ Comparar **UFs e regiões** em contagem e em taxa  
-✅ Posicionar o **Brasil no mundo** com taxas OIT/Eurostat comparáveis  
-✅ Simular a **própria empresa** contra o CNAE nacional e o índice global  
-✅ Auditar **cobertura de cada fonte** antes de concluir qualquer tendência  
+✅ Priorizar **setores e ocupações** por frequência e gravidade, com Pareto
+✅ Cruzar **parte do corpo, natureza da lesão, sexo e idade** sem perder a base declarada
+✅ Comparar **UFs e regiões** em contagem e em taxa
+✅ Posicionar o **Brasil no mundo** com taxas OIT/Eurostat comparáveis
+✅ Simular a **própria empresa** contra o CNAE nacional e o índice global
+✅ Auditar **cobertura de cada fonte** antes de concluir qualquer tendência
 
 ---
 
@@ -175,7 +234,7 @@ dashboard-acidentes-trabalho-powerbi/
 
 - **Power BI** — relatório, modelo semântico, navegação e publicação
 - **DAX** — 171 medidas de KPI, taxas, comparativos e rankings
-- **Modelagem dimensional** — modelo estrela com 5 dimensões, 20 fatos e 39 relacionamentos M:1
+- **Modelagem dimensional** — modelo estrela com 5 dimensões, 23 fatos e 39 relacionamentos M:1
 - **Design de dashboards** — identidade visual, menu por pergunta e governança na tela
 - **Git e GitHub** — versionamento e apresentação do portfólio
 
@@ -184,8 +243,8 @@ dashboard-acidentes-trabalho-powerbi/
 ## 🚀 Roadmap
 
 - [ ] Publicar capturas das visões executiva, operacional e detalhada
-- [ ] Documentar o dicionário completo de indicadores em `docs/`
-- [ ] Registrar medidas DAX de referência e regras de validação
+- [ ] Documentar colunas de cada tabela e fórmulas das medidas de referência
+- [ ] Registrar regras de validação das medidas DAX
 - [ ] Atualizar as séries conforme AEAT, CAT e ILOSTAT fecharem novos anos
 
 ---
@@ -197,6 +256,12 @@ Engenheiro Polímata em transição para Data Science, Inteligência Artificial 
 Engenheiro de Segurança do Trabalho
 
 🔗 [LinkedIn](https://www.linkedin.com/in/anderson-eduardo-da-silva-tec/) · 🐙 [GitHub](https://github.com/andersonsilva93-tec)
+
+---
+
+## 📄 Licença
+
+Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo apenas com atribuição e sem uso comercial sem autorização.
 
 ---
 

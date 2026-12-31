@@ -21,7 +21,7 @@
 
 ## 🎬 Funcionamento do dashboard
 
-<img src="images/funcionamento-lento.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
+<img src="images/funcionamento-video.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
 
 ---
 
@@ -253,11 +253,11 @@ As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo
 
 ### Operacional 3D — Masculino
 
-<img src="images/operacional-3d-masculino.png" width="100%" alt="Operacional 3D masculino" />
+<img src="images/operacional-3d-masculino-video.png" width="100%" alt="Operacional 3D masculino" />
 
 ### Operacional 3D — Feminino
 
-<img src="images/operacional-3d-feminino.png" width="100%" alt="Operacional 3D feminino" />
+<img src="images/operacional-3d-feminino-video.png" width="100%" alt="Operacional 3D feminino" />
 
 ### Dados
 
@@ -331,7 +331,7 @@ Engenheiro de Segurança do Trabalho
 
 ## 📄 Licença
 
-Licença do autor **Anderson Eduardo da Silva**. Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo permitida com atribuição, inclusive para uso comercial.
+Licença do autor **Anderson Eduardo da Silva**. Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo permitida com atribuição e autorização do autor, inclusive para uso comercial. Reprodução sem atribuição ou sem autorização do autor configura plágio e violação de direitos autorais, nos termos da Lei nº 9.610/1998.
 
 ---
 

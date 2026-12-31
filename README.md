@@ -219,6 +219,38 @@ As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo
 
 ---
 
+### Painel Operacional
+
+**Objetivo:** leitura operacional de setores, corpo e lesões para priorização.
+
+<img src="images/painel-operacional.png" width="100%" alt="Painel Operacional de Acidentes de Trabalho" />
+
+### Painel Operacional F
+
+**Objetivo:** recorte operacional feminino, com a mesma regra de comparabilidade declarada.
+
+<img src="images/painel-operacional-f.png" width="100%" alt="Painel Operacional F de Acidentes de Trabalho" />
+
+### Corpo & Lesões
+
+**Objetivo:** parte do corpo, natureza e fonte da lesão.
+
+<img src="images/corpo-lesoes.png" width="100%" alt="Página Corpo e Lesões" />
+
+### Pessoas
+
+**Objetivo:** sexo, idade e ocupação das pessoas acidentadas.
+
+<img src="images/pessoas.png" width="100%" alt="Página Pessoas" />
+
+### Metodologia & Fontes
+
+**Objetivo:** fontes, coberturas e regras de comparabilidade entre bases.
+
+<img src="images/metodologia-fontes.png" width="100%" alt="Página Metodologia e Fontes" />
+
+---
+
 ## 🔍 Principais análises possibilitadas
 
 ✅ Priorizar **setores e ocupações** por frequência e gravidade, com Pareto

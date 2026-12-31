@@ -21,7 +21,7 @@
 
 ## 🎬 Funcionamento do dashboard
 
-<img src="images/funcionamento.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
+<img src="images/funcionamento-completo.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
 
 ---
 

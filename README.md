@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:071d38,50:0b3560,100:f5a300&text=Acidentes%20de%20Trabalho&fontColor=ffffff&fontSize=44&fontAlignY=38&desc=Brasil%20%26%20Global%20%7C%20Power%20BI%20%7C%2056%20p%C3%A1ginas&descAlignY=60&descSize=18" width="100%" alt="Dashboard de Acidentes de Trabalho Brasil e Global em Power BI" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:071d38,50:0b3560,100:f5a300&text=Acidentes%20de%20Trabalho&fontColor=ffffff&fontSize=44&fontAlignY=38&desc=Brasil%20e%20Global%20%7C%20Power%20BI%20%7C%2056%20p%C3%A1ginas&descAlignY=60&descSize=18" width="100%" alt="Dashboard de Acidentes de Trabalho Brasil e Global em Power BI" />
 
 <br/>
 

@@ -290,7 +290,7 @@ As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo
 
 ## 🔗 Acesso ao Dashboard
 
-➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/groups/me/reports/74c3c825-56b8-400a-b10e-b6f197071368)**
+➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/view?r=eyJrIjoiNDM1MjU3M2ItMmFmNC00YmVhLWIwYTUtYTJjZDIxZWE3Njg4IiwidCI6ImExNDk1MDI5LThjYjAtNGM3YS1hNWVjLWE3OTQ1NTRlODQzMCJ9)**
 
 ---
 

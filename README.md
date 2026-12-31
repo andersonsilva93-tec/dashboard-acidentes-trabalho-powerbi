@@ -19,6 +19,12 @@
 
 ---
 
+## 🎬 Funcionamento do dashboard
+
+<img src="images/funcionamento.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
+
+---
+
 ## 📌 Visão geral
 
 O **Dashboard de Acidentes de Trabalho — Brasil & Global** é um relatório interativo em **Power BI** com **56 páginas**, que organiza dados oficiais de acidentes e doenças do trabalho em análises operacionais, analíticas, territoriais e globais.

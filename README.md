@@ -21,7 +21,7 @@
 
 ## 🎬 Funcionamento do dashboard
 
-<img src="images/funcionamento-completo.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
+<img src="images/funcionamento-lento.gif" width="100%" alt="Funcionamento do dashboard de Acidentes de Trabalho" />
 
 ---
 
@@ -248,6 +248,32 @@ As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo
 **Objetivo:** fontes, coberturas e regras de comparabilidade entre bases.
 
 <img src="images/metodologia-fontes.png" width="100%" alt="Página Metodologia e Fontes" />
+
+---
+
+### Operacional 3D — Masculino
+
+<img src="images/operacional-3d-masculino.png" width="100%" alt="Operacional 3D masculino" />
+
+### Operacional 3D — Feminino
+
+<img src="images/operacional-3d-feminino.png" width="100%" alt="Operacional 3D feminino" />
+
+### Dados
+
+<img src="images/dados.png" width="100%" alt="Página de Dados" />
+
+### Apoio
+
+<img src="images/apoio.png" width="100%" alt="Página de Apoio" />
+
+### Detalhe Operacional M
+
+<img src="images/detalhe-operacional-m.png" width="100%" alt="Detalhe Operacional M" />
+
+### Detalhe Operacional F
+
+<img src="images/detalhe-operacional-f.png" width="100%" alt="Detalhe Operacional F" />
 
 ---
 

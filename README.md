@@ -288,6 +288,12 @@ As **56 páginas** incluem Painel Operacional, Analítico, Brasil, Global, Corpo
 
 ---
 
+## 🔗 Acesso ao Dashboard
+
+➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/groups/me/reports/74c3c825-56b8-400a-b10e-b6f197071368)**
+
+---
+
 ## 🧰 Stack
 
 **Stack:** Power BI · DAX (171 medidas) · modelagem dimensional (modelo estrela, 29 tabelas) · bases oficiais CAT/AEAT/OIT/IBGE
